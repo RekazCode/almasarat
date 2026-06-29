@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شركة المسارات الجديدة | للأجهزة الكهربائية والإلكترونية</title>
+    
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#0f172a', // Deep Blue/Navy
+                        secondary: '#3b82f6', // Bright Blue
+                        accent: '#eab308', // Gold/Yellow for elegant touches
+                        light: '#f8fafc',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles & Animations */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8fafc;
+        }
+        .hero-bg {
+            background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.95)), url('https://images.unsplash.com/photo-1550009158-9ebf69173e03?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat fixed;
+        }
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 2rem;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 0;
+            width: 50%;
+            height: 3px;
+            background-color: #3b82f6;
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+        .section-title:hover::after {
+            width: 100%;
+        }
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        /* Navbar Scroll Effect */
+        .navbar-scrolled {
+            background-color: rgba(15, 23, 42, 0.98);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased selection:bg-secondary selection:text-white">
+
+    <!-- Header / Navbar -->
+    <header id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300 py-4 bg-primary lg:bg-transparent">
+        <div class="container mx-auto px-6">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <a href="#" class="text-white text-2xl font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-microchip text-secondary text-3xl"></i>
+                    <div>
+                        <span class="block text-xl leading-none">المسارات الجديدة</span>
+                        <span class="block text-xs font-normal text-gray-300 mt-1">ش.ذ.م.م</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden lg:flex items-center gap-8 text-white font-semibold">
+                    <a href="#home" class="hover:text-secondary transition-colors">الرئيسية</a>
+                    <a href="#about" class="hover:text-secondary transition-colors">عن الشركة</a>
+                    <a href="#vision-mission" class="hover:text-secondary transition-colors">الرؤية والرسالة</a>
+                    <a href="#services" class="hover:text-secondary transition-colors">خدماتنا</a>
+                    <a href="#contact" class="px-5 py-2 bg-secondary rounded-full hover:bg-blue-600 transition-colors">تواصل معنا</a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button class="lg:hidden text-white text-2xl focus:outline-none" onclick="toggleMenu()">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden lg:hidden mt-4 pb-4 flex-col gap-4 text-white text-center">
+                <a href="#home" class="block py-2 hover:bg-gray-800 rounded" onclick="toggleMenu()">الرئيسية</a>
+                <a href="#about" class="block py-2 hover:bg-gray-800 rounded" onclick="toggleMenu()">عن الشركة</a>
+                <a href="#vision-mission" class="block py-2 hover:bg-gray-800 rounded" onclick="toggleMenu()">الرؤية والرسالة</a>
+                <a href="#services" class="block py-2 hover:bg-gray-800 rounded" onclick="toggleMenu()">خدماتنا</a>
+                <a href="#contact" class="block py-2 text-secondary font-bold" onclick="toggleMenu()">تواصل معنا</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg min-h-screen flex items-center pt-20 relative">
+        <div class="container mx-auto px-6 relative z-10 text-center lg:text-right">
+            <div class="max-w-3xl">
+                <span class="inline-block py-1 px-3 rounded-full bg-secondary/20 text-secondary border border-secondary/30 mb-4 text-sm font-bold">
+                    ليبيا - طرابلس
+                </span>
+                <h1 class="text-4xl md:text-6xl font-extrabold text-white leading-tight mb-6">
+                    نبتكر المستقبل، <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-l from-secondary to-blue-300">لأجهزة كهربائية وإلكترونية</span> أرقى.
+                </h1>
+                <p class="text-lg md:text-xl text-gray-300 mb-10 leading-relaxed">
+                    شركة المسارات الجديدة ش.ذ.م.م، شريكك الموثوق لاستيراد وتوفير أحدث التقنيات والأجهزة المنزلية الذكية بأعلى معايير الجودة العالمية للسوق الليبي.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                    <a href="#services" class="px-8 py-4 bg-secondary text-white rounded-full font-bold text-lg hover:bg-blue-600 transition-all shadow-lg shadow-blue-500/30">
+                        استكشف خدماتنا
+                    </a>
+                    <a href="#contact" class="px-8 py-4 bg-transparent border-2 border-white text-white rounded-full font-bold text-lg hover:bg-white hover:text-primary transition-all">
+                        تواصل معنا
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#about" class="text-white/50 hover:text-white transition-colors">
+                <i class="fa-solid fa-chevron-down text-2xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <!-- Image -->
+                <div class="w-full lg:w-1/2 relative">
+                    <div class="absolute inset-0 bg-secondary rounded-2xl transform rotate-3 scale-105 opacity-20"></div>
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="مقر الشركة" class="rounded-2xl shadow-2xl relative z-10 object-cover h-[400px] w-full">
+                    
+                    <!-- Floating Badge -->
+                    <div class="absolute -bottom-8 -right-8 bg-primary text-white p-6 rounded-xl shadow-xl z-20 hidden md:block">
+                        <div class="flex items-center gap-4">
+                            <i class="fa-solid fa-certificate text-4xl text-accent"></i>
+                            <div>
+                                <p class="text-2xl font-bold">ش.ذ.م.م</p>
+                                <p class="text-sm text-gray-300">مسؤولية وموثوقية</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Text -->
+                <div class="w-full lg:w-1/2">
+                    <h2 class="text-4xl font-bold text-primary section-title">تعريف بالشركة</h2>
+                    <p class="text-gray-600 text-lg leading-relaxed mb-6">
+                        <strong>شركة المسارات الجديدة</strong> هي شركة ليبية ذات مسؤولية محدودة (ش.ذ.م.م) تتخذ من العاصمة <strong>طرابلس</strong> مقراً لها. تأسست الشركة برؤية طموحة تهدف إلى إحداث نقلة نوعية في قطاع الأجهزة الكهربائية والإلكترونية في السوق الليبي.
+                    </p>
+                    <p class="text-gray-600 text-lg leading-relaxed mb-8">
+                        نحن نتخصص في استيراد أحدث التقنيات والأجهزة من كبرى العلامات التجارية العالمية، لنضع بين يدي المستهلك الليبي منتجات تجمع بين الجودة العالية، التكنولوجيا الحديثة، والأسعار التنافسية.
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-center gap-3 text-gray-700 font-semibold">
+                            <i class="fa-solid fa-check-circle text-secondary text-xl"></i> ضمان الجودة العالية
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-700 font-semibold">
+                            <i class="fa-solid fa-check-circle text-secondary text-xl"></i> شبكة توريد عالمية
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-700 font-semibold">
+                            <i class="fa-solid fa-check-circle text-secondary text-xl"></i> فريق عمل متخصص ومحترف
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision & Mission Section -->
+    <section id="vision-mission" class="py-24 bg-light">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-10">
+                
+                <!-- Vision -->
+                <div class="bg-white p-10 rounded-2xl shadow-lg card-hover border-t-4 border-secondary relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-blue-50 rounded-bl-full -z-0 opacity-50"></div>
+                    <div class="relative z-10">
+                        <div class="w-16 h-16 bg-blue-100 text-secondary rounded-xl flex items-center justify-center text-3xl mb-6 shadow-sm">
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+                        <h3 class="text-3xl font-bold text-primary mb-4">رؤيتنا</h3>
+                        <p class="text-gray-600 leading-relaxed text-lg">
+                            أن نكون الوجهة الأولى والخيار الموثوق في ليبيا لتوريد وتوزيع الأجهزة الكهربائية والإلكترونية، وأن نساهم في بناء أسلوب حياة عصري وذكي للمجتمع الليبي من خلال توفير منتجات مبتكرة ومستدامة تلبي تطلعات المستقبل.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Mission -->
+                <div class="bg-white p-10 rounded-2xl shadow-lg card-hover border-t-4 border-accent relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-yellow-50 rounded-bl-full -z-0 opacity-50"></div>
+                    <div class="relative z-10">
+                        <div class="w-16 h-16 bg-yellow-100 text-accent rounded-xl flex items-center justify-center text-3xl mb-6 shadow-sm">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+                        <h3 class="text-3xl font-bold text-primary mb-4">رسالتنا</h3>
+                        <p class="text-gray-600 leading-relaxed text-lg">
+                            الالتزام التام بتوفير منتجات أصلية ذات جودة عالمية، وتقديم خدمة عملاء استثنائية تشمل خدمات ما قبل وما بعد البيع. نسعى لبناء شراكات استراتيجية طويلة الأمد مع الموردين والعملاء مبنية على النزاهة، الثقة، والشفافية.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-primary relative overflow-hidden">
+        <!-- Abstract Background shapes -->
+        <div class="absolute top-0 left-0 w-96 h-96 bg-secondary/10 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-accent/10 rounded-full blur-3xl translate-x-1/2 translate-y-1/2"></div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-white section-title !border-secondary/50">خدماتنا ومجالاتنا</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto text-lg mt-4">
+                    نقدم مجموعة متكاملة من الخدمات لتلبية احتياجات السوق المحلي بأفضل المنتجات وأرقى المعايير.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-white/5 backdrop-blur-sm border border-white/10 p-8 rounded-2xl card-hover group">
+                    <div class="w-14 h-14 bg-secondary/20 text-secondary rounded-lg flex items-center justify-center text-2xl mb-6 group-hover:bg-secondary group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-tv"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-3">الأجهزة المنزلية</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        استيراد أحدث الأجهزة المنزلية من ثلاجات، غسالات، شاشات عرض، وأجهزة التكييف التي تناسب البيئة المحلية وتوفر استهلاك الطاقة.
+                    </p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-white/5 backdrop-blur-sm border border-white/10 p-8 rounded-2xl card-hover group">
+                    <div class="w-14 h-14 bg-secondary/20 text-secondary rounded-lg flex items-center justify-center text-2xl mb-6 group-hover:bg-secondary group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-mobile-screen"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-3">الإلكترونيات الذكية</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        توفير أحدث الهواتف الذكية، الحواسيب المحمولة، الأجهزة اللوحية، وملحقاتها من أفضل الماركات العالمية لضمان الأداء الفائق.
+                    </p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-white/5 backdrop-blur-sm border border-white/10 p-8 rounded-2xl card-hover group">
+                    <div class="w-14 h-14 bg-secondary/20 text-secondary rounded-lg flex items-center justify-center text-2xl mb-6 group-hover:bg-secondary group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-3">التوزيع والجملة</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        شبكة توزيع واسعة تغطي طرابلس ومختلف المدن الليبية، تضمن وصول المنتجات لتجار التجزئة بسرعة وكفاءة عالية.
+                    </p>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="bg-white/5 backdrop-blur-sm border border-white/10 p-8 rounded-2xl card-hover group md:col-span-2 lg:col-span-3">
+                    <div class="flex flex-col md:flex-row items-center gap-6">
+                        <div class="w-20 h-20 shrink-0 bg-accent/20 text-accent rounded-full flex items-center justify-center text-3xl group-hover:bg-accent group-hover:text-primary transition-colors">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-white mb-3 text-center md:text-right">خدمات ما بعد البيع والصيانة</h3>
+                            <p class="text-gray-400 leading-relaxed text-center md:text-right max-w-4xl">
+                                إيماناً منا بأن البيع هو بداية العلاقة وليس نهايتها، نوفر مركز صيانة متخصص معتمد، وقطع غيار أصلية، وفرق دعم فني جاهزة للرد على استفساراتكم وحل أي مشاكل فنية قد تواجهكم لضمان أطول عمر افتراضي لأجهزتكم.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-light">
+        <div class="container mx-auto px-6">
+            <div class="bg-white rounded-3xl shadow-2xl overflow-hidden">
+                <div class="grid lg:grid-cols-2">
+                    
+                    <!-- Contact Info (Left Side logically, Right side in RTL) -->
+                    <div class="bg-primary p-12 text-white relative overflow-hidden">
+                        <!-- Abstract overlay -->
+                        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1520694478166-daaaaec95b69?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')] opacity-10 bg-cover bg-center"></div>
+                        
+                        <div class="relative z-10 h-full flex flex-col justify-between">
+                            <div>
+                                <h2 class="text-4xl font-bold mb-4">معلومات التواصل</h2>
+                                <p class="text-gray-300 mb-10 text-lg">نحن هنا للإجابة على استفساراتكم ونسعد بتواصلكم معنا في أي وقت.</p>
+                                
+                                <div class="space-y-8">
+                                    <div class="flex items-start gap-4">
+                                        <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center text-secondary text-xl shrink-0">
+                                            <i class="fa-solid fa-location-dot"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="text-xl font-semibold mb-1">المقر الرئيسي</h4>
+                                            <p class="text-gray-300 leading-relaxed">ليبيا - طرابلس<br>شارع الجمهورية (افتراضي)، عمارة المسارات</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex items-start gap-4">
+                                        <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center text-secondary text-xl shrink-0">
+                                            <i class="fa-solid fa-phone"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="text-xl font-semibold mb-1">الهاتف</h4>
+                                            <p class="text-gray-300" dir="ltr">+218 21 000 0000</p>
+                                            <p class="text-gray-300" dir="ltr">+218 91 000 0000</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex items-start gap-4">
+                                        <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center text-secondary text-xl shrink-0">
+                                            <i class="fa-solid fa-envelope"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="text-xl font-semibold mb-1">البريد الإلكتروني</h4>
+                                            <p class="text-gray-300">info@newpaths-ly.com</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Social Media -->
+                            <div class="mt-12 pt-8 border-t border-white/20">
+                                <h4 class="text-lg font-semibold mb-4">تابعنا على الشبكات الاجتماعية</h4>
+                                <div class="flex gap-4">
+                                    <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-secondary transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                                    <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-secondary transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                                    <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-secondary transition-colors"><i class="fa-brands fa-linkedin-in"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8 border-t border-gray-800">
+        <div class="container mx-auto px-6 text-center md:text-left flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-2 justify-center text-xl font-bold">
+                <i class="fa-solid fa-microchip text-secondary"></i>
+                <span>المسارات الجديدة</span>
+            </div>
+            <p class="text-gray-400 text-sm text-center">
+                &copy; 2026 جميع الحقوق محفوظة - شركة المسارات الجديدة ش.ذ.م.م - طرابلس، ليبيا.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Toggle Mobile Menu
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('navbar-scrolled');
+                // If on desktop and not scrolled, make background transparent. when scrolled, make solid.
+                // We handle this via CSS class toggle which overrides bg-transparent
+                navbar.classList.remove('lg:bg-transparent');
+            } else {
+                navbar.classList.remove('navbar-scrolled');
+                navbar.classList.add('lg:bg-transparent');
+            }
+        });
+    </script>
+</body>
+</html>
